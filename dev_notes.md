@@ -1,11 +1,16 @@
-# Developer Notes - WWM Guild Inviter
-
 ## Architecture Overview
 
-The application is built using Python with three main components:
-1.  **Global Hotkey Listener**: Uses `pynput` to listen for `F8` events even when the application window is not in focus.
-2.  **Automation Engine**: Uses `pyautogui` to simulate key presses. It runs in a separate thread to prevent blocking the GUI.
-3.  **UI Overlay**: A `tkinter` window configured to be always-on-top and semi-transparent.
+The application is built using Python with two main components:
+1.  **Unified Control Layer**: Uses `pynput` for both listening to global hotkeys (`F8`) and simulating keyboard output (`r`, `f`).
+2.  **UI Overlay**: A `tkinter` window configured to be always-on-top and semi-transparent.
+
+## Dependency Resolution (Xlib Conflict)
+Initially, the project used `pyautogui` which depended on the outdated `python3-xlib (0.15)`. This caused an `AttributeError` regarding `FamilyServerInterpreted` when paired with modern Python environments. 
+
+**Resolution:**
+-   Removed `pyautogui` and `python3-xlib`.
+-   Enforced `python-xlib>=0.33` to ensure modern X11 protocol support.
+-   Switched all automation logic to `pynput.keyboard.Controller` to maintain a single, consistent backend.
 
 ## Technical Details
 

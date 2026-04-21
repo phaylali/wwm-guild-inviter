@@ -5,11 +5,12 @@ A simple automation tool for the game **Where Winds Meet** to help guild leaders
 ## Features
 
 - **Global Hotkey**: Press `F8` to start/stop the automation.
-- **Visual Overlay**: A subtle indicator at the top of your screen shows the current status (Running/Stopped).
+- **Visual Overlay**: A sleek, modern indicator at the top of your screen shows status.
+- **Unified Backend**: Uses `pynput` for both hotkeys and keyboard simulation, ensuring compatibility and reliability.
 - **Automated Workflow**:
-  - Automatically clicks `R` to refresh the guild list.
+  - Automatically sends `R` to refresh the guild list.
   - Waits 5 seconds for results to load.
-  - Clicks `F` to auto-invite.
+  - Sends `F` to auto-invite.
   - Waits 30 seconds before repeating the cycle.
 
 ## Installation
@@ -21,7 +22,7 @@ This project uses `uv` for Python package management.
 git clone <repo-url>
 cd wwm-guild-inviter
 
-# Install dependencies
+# Install dependencies and sync environment
 uv sync
 
 # Run the program
@@ -35,6 +36,12 @@ uv run main.py
 3. Run this software.
 4. Press `F8` to start the cycle.
 5. The overlay will turn green when active.
+
+## Prerequisites
+
+- **Python 3.12+**
+- **uv** (recommended for package management)
+- **Linux Specifics**: Verified on **Arch Linux** (btw). Ensure `tk` is installed (`sudo pacman -S tk`).
 
 ## License
 
